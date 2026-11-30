@@ -5,10 +5,14 @@ const CONFIG = {
   voicesFormUrl: 'https://forms.cloud.microsoft/r/TRF0TDuRkj',
 };
 
-const AUDIO_RELEASE_NOTICE = {
-  id: '2026-11-audio',
-  availableFrom: '2026-11-01',
-};
+const AUDIO_RELEASE_NOTICES = [
+  { id: '2026-11-audio', availableFrom: '2026-11-01', meditations: 3, stories: 3 },
+  { id: '2026-12-audio', availableFrom: '2026-12-01', meditations: 2, stories: 2 },
+];
+
+function getAudioReleaseNotice() {
+  return [...AUDIO_RELEASE_NOTICES].reverse().find(isAudioAvailable) || AUDIO_RELEASE_NOTICES[0];
+}
 
 const PAGE_TITLES = {
   home:       '自分に戻る時間',
@@ -54,7 +58,7 @@ const data = {
 let currentPromptIndex = 0;
 let resizeBreathingCanvas = null;
 let renderedAudioAvailability = null;
-let releaseNoticeSeenThisSession = false;
+let releaseNoticeSeenThisSession = null;
 let releaseAudioLoading = false;
 
 /* =============================================
@@ -98,7 +102,7 @@ function mergeAudioCatalog(baseItems, scheduledItems) {
       ? { ...item, ...existing, availableFrom: item.availableFrom }
       : item);
   });
-  return Array.from(itemsByUrl.values());
+  return Array.from(itemsByUrl.values()).sort((a, b) => (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER));
 }
 
 function isAudioAvailable(item) {
@@ -324,21 +328,21 @@ function renderStories() {
 }
 
 /* =============================================
-   11月の追加音声のお知らせ
+   公開日ごとの追加音声のお知らせ
    ============================================= */
 function hasSeenReleaseNotice() {
-  if (releaseNoticeSeenThisSession) return true;
+  if (releaseNoticeSeenThisSession === getAudioReleaseNotice().id) return true;
   try {
-    return localStorage.getItem('release-notice-seen:' + AUDIO_RELEASE_NOTICE.id) === 'seen';
+    return localStorage.getItem('release-notice-seen:' + getAudioReleaseNotice().id) === 'seen';
   } catch (_) {
     return false;
   }
 }
 
 function markReleaseNoticeSeen() {
-  releaseNoticeSeenThisSession = true;
+  releaseNoticeSeenThisSession = getAudioReleaseNotice().id;
   try {
-    localStorage.setItem('release-notice-seen:' + AUDIO_RELEASE_NOTICE.id, 'seen');
+    localStorage.setItem('release-notice-seen:' + getAudioReleaseNotice().id, 'seen');
   } catch (_) {
     // 保存できない端末でも、この画面では閉じられるようにする。
   }
@@ -346,7 +350,21 @@ function markReleaseNoticeSeen() {
 }
 
 function renderReleaseNotice() {
-  const released = isAudioAvailable(AUDIO_RELEASE_NOTICE);
+  const release = getAudioReleaseNotice();
+  const [year, month, day] = release.availableFrom.split('-').map(Number);
+  const dateLabel = year + '年' + month + '月' + day + '日';
+  const setText = (selector, text) => {
+    const element = document.querySelector(selector);
+    if (element && element.textContent !== text) element.textContent = text;
+  };
+  setText('.release-notice-date', dateLabel + ' 更新');
+  setText('.release-page-date', dateLabel + ' 追加');
+  setText('.release-audio-badges span:first-child strong', release.meditations + '本');
+  setText('.release-audio-badges span:last-child strong', release.stories + '本');
+  setText('.release-notice-description', '心にそっと寄り添う、新しい' + (release.meditations + release.stories) + '本。お好きなものからお聴きください。');
+  setText('#page-updates .section-intro', '新しい瞑想' + release.meditations + '本とショートストーリー' + release.stories + '本をお届けします。お好きな音声からお聴きください。');
+  if (!releaseAudioLoading) setText('#release-audio-entry', month + '月に追加された音声を見る');
+  const released = isAudioAvailable(getAudioReleaseNotice());
   const seen = hasSeenReleaseNotice();
   const notice = document.getElementById('release-notice');
   const entry = document.getElementById('release-audio-entry');
@@ -357,7 +375,7 @@ function renderReleaseNotice() {
 function getReleaseAudioItems() {
   const scheduled = data.scheduledAudio || {};
   const releasedItems = items => mergeAudioCatalog([], items || [])
-    .filter(item => item.availableFrom === AUDIO_RELEASE_NOTICE.availableFrom)
+    .filter(item => item.availableFrom === getAudioReleaseNotice().availableFrom)
     .filter(isAudioAvailable);
   return {
     meditations: releasedItems(scheduled.meditations),
@@ -408,7 +426,7 @@ function renderReleaseAudioPage() {
 function setReleaseAudioLoading(loading) {
   const labels = {
     'btn-open-release': '新しい音声を見る',
-    'release-audio-entry': '11月に追加された音声を見る',
+    'release-audio-entry': Number(getAudioReleaseNotice().availableFrom.split('-')[1]) + '月に追加された音声を見る',
   };
   Object.entries(labels).forEach(([id, label]) => {
     const button = document.getElementById(id);
@@ -420,7 +438,7 @@ function setReleaseAudioLoading(loading) {
 }
 
 async function openReleaseAudio() {
-  if (releaseAudioLoading || !isAudioAvailable(AUDIO_RELEASE_NOTICE)) return;
+  if (releaseAudioLoading || !isAudioAvailable(getAudioReleaseNotice())) return;
   releaseAudioLoading = true;
   setReleaseAudioLoading(true);
   const status = document.getElementById('release-load-status');
@@ -428,11 +446,12 @@ async function openReleaseAudio() {
   try {
     await loadData({ forceRefresh: true });
     const items = getReleaseAudioItems();
-    if (items.meditations.length !== 3 || items.stories.length !== 3) {
+    const release = getAudioReleaseNotice();
+    if (items.meditations.length !== release.meditations || items.stories.length !== release.stories) {
       throw new Error('追加の音声を読み込めませんでした');
     }
     const displayed = navigateTo('updates');
-    if (displayed !== 6) throw new Error('追加の音声を表示できませんでした');
+    if (displayed !== release.meditations + release.stories) throw new Error('追加の音声を表示できませんでした');
     markReleaseNoticeSeen();
     document.getElementById('release-audio-heading')?.focus();
     showToast('新しい音声を表示しました');
