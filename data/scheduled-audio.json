@@ -2,6 +2,24 @@
   "meditations": [
     {
       "category": "気分で選ぶ",
+      "title": "寂しいとき、つながりを思い出す",
+      "description": "寂しさをそっと受け止めて、自分に深くつながる瞑想。",
+      "audioUrl": "https://drive.google.com/file/d/15hVezoB36ozdG7saYaYDJ99Yic7ViNol/preview",
+      "duration": "8分10秒",
+      "availableFrom": "2026-12-01",
+      "displayOrder": 0
+    },
+    {
+      "category": "気分で選ぶ",
+      "title": "一歩ずつ、自分に戻る ― 歩く瞑想",
+      "description": "足の裏や体の動きを感じながら、一歩ずつ「今、ここ」に戻る瞑想。座ったままでも取り組めます。",
+      "audioUrl": "https://drive.google.com/file/d/1lXPZA-aeWK9SROJvHGQJReBXZTxZSfD7/preview",
+      "duration": "8分36秒",
+      "availableFrom": "2026-12-01",
+      "displayOrder": 1
+    },
+    {
+      "category": "気分で選ぶ",
       "title": "もう頑張れないと感じたとき",
       "description": "頑張り続けて疲れた心に、休んでもいいという許可を届ける瞑想",
       "audioUrl": "https://drive.google.com/file/d/1mNK00IL-58p4MqYOnJLvihJsl9SE4Gkj/preview",
@@ -26,6 +44,22 @@
     }
   ],
   "stories": [
+    {
+      "title": "ティク・ノットハンのお話",
+      "description": "私が感じたティク・ノットハンについてのお話。",
+      "audioUrl": "https://drive.google.com/file/d/1va3Us2Gvu8zgxzKOqXa7Can8Vj9a8lX8/preview",
+      "duration": "6分39秒",
+      "availableFrom": "2026-12-01",
+      "displayOrder": 0
+    },
+    {
+      "title": "スザンヌ・ギースマンのお話",
+      "description": "スザンヌ・ギースマンについてご紹介します。",
+      "audioUrl": "https://drive.google.com/file/d/1ux9xle3sStpN21Au2hNaIdMTqkeNaqKh/preview",
+      "duration": "8分40秒",
+      "availableFrom": "2026-12-01",
+      "displayOrder": 1
+    },
     {
       "title": "アーミッシュの許しについて",
       "description": "悲劇のあとにアーミッシュの人々が示した、許しとコミュニティの力についてのお話。",
