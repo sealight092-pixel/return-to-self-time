@@ -361,7 +361,17 @@ function renderReleaseNotice() {
   setText('.release-page-date', dateLabel + ' 追加');
   setText('.release-audio-badges span:first-child strong', release.meditations + '本');
   setText('.release-audio-badges span:last-child strong', release.stories + '本');
-  setText('.release-notice-description', '心にそっと寄り添う、新しい' + (release.meditations + release.stories) + '本。お好きなものからお聴きください。');
+  const isDecemberRelease = release.id === '2026-12-audio';
+  if (isDecemberRelease) {
+    setText('.release-new-badge', '更新されました');
+    const title = document.getElementById('release-notice-title');
+    if (title) title.innerHTML = '新しい音声を<br>追加しました';
+    setText('.release-notice-help', 'いつものリンクから、新しい音声をお楽しみいただけます。');
+  }
+  setText('.release-notice-description', isDecemberRelease
+    ? '瞑想2本とショートストーリー2本が新しく加わりました。お好きな音声から、ゆっくりお聴きください。'
+    : '心にそっと寄り添う、新しい' + (release.meditations + release.stories) + '本。お好きなものからお聴きください。');
+  if (!releaseAudioLoading && isDecemberRelease) setText('#btn-open-release', '追加された4本を聴く');
   setText('#page-updates .section-intro', '新しい瞑想' + release.meditations + '本とショートストーリー' + release.stories + '本をお届けします。お好きな音声からお聴きください。');
   if (!releaseAudioLoading) setText('#release-audio-entry', month + '月に追加された音声を見る');
   const released = isAudioAvailable(getAudioReleaseNotice());
@@ -425,7 +435,7 @@ function renderReleaseAudioPage() {
 
 function setReleaseAudioLoading(loading) {
   const labels = {
-    'btn-open-release': '新しい音声を見る',
+    'btn-open-release': getAudioReleaseNotice().id === '2026-12-audio' ? '追加された4本を聴く' : '新しい音声を見る',
     'release-audio-entry': Number(getAudioReleaseNotice().availableFrom.split('-')[1]) + '月に追加された音声を見る',
   };
   Object.entries(labels).forEach(([id, label]) => {
@@ -751,7 +761,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v15';
+const APP_SHELL_VERSION = 'small-room-v16';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,
