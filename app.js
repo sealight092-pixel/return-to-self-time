@@ -644,6 +644,12 @@ function renderVoices() {
 /* =============================================
    音声プレーヤー
    ============================================= */
+function syncAudioPlayerHeight() {
+  const player = document.getElementById('audio-player');
+  if (!player || player.classList.contains('hidden')) return;
+  document.documentElement.style.setProperty('--audio-h', Math.ceil(player.getBoundingClientRect().height) + 'px');
+}
+
 function playAudio(url, title) {
   if (!url || url === '#') {
     showToast('音声ファイルは準備中です');
@@ -660,6 +666,7 @@ function playAudio(url, title) {
 
   player.classList.remove('hidden');
   document.querySelector('.app-main').classList.add('audio-open');
+  syncAudioPlayerHeight();
 }
 
 function closeAudio() {
@@ -726,6 +733,13 @@ function setupListeners() {
   document.getElementById('btn-export-journal')
     ?.addEventListener('click', exportJournal);
 
+  // 画面幅やタイトルの改行に合わせて、一覧の下に実際のプレーヤー分の余白を確保する。
+  const audioLayoutPlayer = document.getElementById('audio-player');
+  if (audioLayoutPlayer && 'ResizeObserver' in window) {
+    new ResizeObserver(syncAudioPlayerHeight).observe(audioLayoutPlayer);
+  }
+  window.addEventListener('resize', syncAudioPlayerHeight);
+
   // 音声プレーヤー操作
   document.getElementById('audio-close')
     ?.addEventListener('click', closeAudio);
@@ -761,7 +775,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v16';
+const APP_SHELL_VERSION = 'small-room-v17';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,

@@ -57,7 +57,7 @@
   /* 固定要素の高さ */
   --header-h: 58px;
   --nav-h:    74px;
-  --audio-h:  88px;
+  --audio-h:  360px;
 }
 
 /* =============================================
@@ -665,6 +665,10 @@ button {
   left: 0;
   right: 0;
   bottom: var(--nav-h);
+  max-height: calc(100vh - var(--header-h) - var(--nav-h));
+  max-height: calc(100dvh - var(--header-h) - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: rgba(53, 86, 106, 0.94);
   padding: var(--sp-sm) var(--sp-md);
   box-shadow: 0 -4px 22px rgba(53, 86, 106, 0.26);
@@ -692,7 +696,7 @@ button {
 
 .audio-frame {
   width: 100%;
-  height: 100px;
+  height: 220px;
   border: none;
   display: block;
   background: transparent;
