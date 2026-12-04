@@ -775,7 +775,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v17';
+const APP_SHELL_VERSION = 'small-room-v18';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,
