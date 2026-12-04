@@ -14,6 +14,10 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
   <title>自分に戻る時間</title>
+  <style>
+    #voices-invitation > p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; }
+    #voices-invitation > .release-notice-date { font-size: 14px; }
+  </style>
 </head>
 <body>
 <!-- 導入フロー -->
@@ -79,6 +83,19 @@
 
     <!-- ===== ホーム ===== -->
     <section id="page-home" class="page active">
+      <aside class="app-help-card" id="voices-invitation" aria-labelledby="voices-invitation-title">
+        <p class="release-notice-date">2026年12月4日　Rayからのお願い</p>
+        <h2 id="voices-invitation-title">あなたの「使ってみた声」を<br>聞かせてください</h2>
+        <p>いつも「自分に戻る時間」を使ってくださり、ありがとうございます。</p>
+        <p>日々、どんなときに、どんなふうに使っていますか？<br>使ってみた感想や、小さな気づき・変化などを「みんなの声」から送っていただけたらうれしいです。</p>
+        <p>「こんなふうに使っているんだ」「私もやってみようかな」。皆さんの声を読むことで、お互いが元気づけられたり、自分に合う使い方のヒントが見つかったりすると思います。</p>
+        <p><strong>匿名でも、ひとことでも大丈夫です。</strong><br>お名前は空欄やニックネームでも送れます。掲載してよいかどうかも、投稿時に選べます。掲載の許可をいただいた声だけ、Rayが確認してご紹介します。</p>
+        <p>無理のないタイミングで、あなたの声を聞かせてくださいね。<br>Ray</p>
+        <button type="button" class="home-menu-card" data-page="voices">
+          <span class="home-menu-icon" aria-hidden="true">💬</span>
+          <span class="home-menu-text"><span class="home-menu-title">「みんなの声」を開く</span><span class="home-menu-desc">感想や日々の使い方を送れます</span></span>
+        </button>
+      </aside>
       <aside id="release-notice" class="release-notice" aria-labelledby="release-notice-title" hidden>
         <div class="release-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
         <div class="release-notice-copy" aria-live="polite">
@@ -256,7 +273,9 @@
     <section id="page-voices" class="page">
       <p class="section-intro">
         仲間たちの気づきや感想です。<br>
-        あなたの声も届けてください。
+        日々の使い方や感想、小さな気づきも、ぜひ聞かせてください。<br>
+        匿名・ニックネームで、ひとことから送れます。<br>
+        掲載の可否は投稿時に選べます。許可をいただいた声だけ、Rayが確認してご紹介します。
       </p>
       <a
         href="#"
