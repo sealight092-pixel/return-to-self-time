@@ -2038,3 +2038,18 @@ header {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* 再生操作の案内 */
+.card-play-help {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+.audio-play-help {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sky-pale);
+}

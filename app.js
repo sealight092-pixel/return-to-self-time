@@ -271,6 +271,7 @@ const icons = {
           data-title="${escAttr(item.title)}">
           ▶ 聴く
         </button>
+        <p class="card-play-help">表示されたプレーヤーの ▶ を押すと、音声が流れます。</p>
       `;
       section.appendChild(card);
     });
@@ -322,6 +323,7 @@ function renderStories() {
         data-title="${escAttr(item.title)}">
         ▶ 聴く
       </button>
+        <p class="card-play-help">表示されたプレーヤーの ▶ を押すと、音声が流れます。</p>
     `;
     list.appendChild(card);
   });
@@ -421,6 +423,7 @@ function renderReleaseAudioPage() {
         <button type="button" class="card-play-btn"
           data-url="${escAttr(item.audioUrl)}"
           data-title="${escAttr(item.title)}">▶ 聴く</button>
+        <p class="card-play-help">表示されたプレーヤーの ▶ を押すと、音声が流れます。</p>
       `;
       section.appendChild(card);
       count += 1;
