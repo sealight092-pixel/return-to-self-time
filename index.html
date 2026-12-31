@@ -12,6 +12,12 @@
   <link rel="apple-touch-icon" href="icons/icon.svg">
 
   <link rel="manifest" href="manifest.json">
+  <script>
+    // 日本時間の1月1日から、最初の描画にも新しいデザインを適用する。
+    if (Date.now() >= Date.parse('2027-01-01T00:00:00+09:00')) {
+      document.documentElement.classList.add('theme-2027-01');
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <title>自分に戻る時間</title>
   <style>
@@ -91,12 +97,16 @@
         <p>「こんなふうに使っているんだ」「私もやってみようかな」。皆さんの声を読むことで、お互いが元気づけられたり、自分に合う使い方のヒントが見つかったりすると思います。</p>
         <p><strong>匿名でも、ひとことでも大丈夫です。</strong><br>お名前は空欄やニックネームでも送れます。掲載してよいかどうかも、投稿時に選べます。掲載の許可をいただいた声だけ、Rayが確認してご紹介します。</p>
         <p>無理のないタイミングで、あなたの声を聞かせてくださいね。<br>Ray</p>
+        <h2 id="voices-invitation-short" class="voices-invitation-short">「みんなの声」から、感想を送ってね。</h2>
         <button type="button" class="home-menu-card" data-page="voices">
           <span class="home-menu-icon" aria-hidden="true">💬</span>
           <span class="home-menu-text"><span class="home-menu-title">「みんなの声」を開く</span><span class="home-menu-desc">感想や日々の使い方を送れます</span></span>
         </button>
       </aside>
       <aside id="release-notice" class="release-notice" aria-labelledby="release-notice-title" hidden>
+        <button type="button" id="btn-open-release-banner" class="release-image-button" aria-label="1月1日 新しい音声を追加しました。追加された2本を聴く" hidden>
+          <img src="images/notice-2027-01.png" alt="" width="1904" height="826">
+        </button>
         <div class="release-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
         <div class="release-notice-copy" aria-live="polite">
           <p class="release-new-badge"><span aria-hidden="true">✦</span> 新しいお知らせ <span aria-hidden="true">✦</span></p>
@@ -332,5 +342,6 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 

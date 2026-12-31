@@ -115,6 +115,7 @@ function isAudioAvailable(item) {
 
 // 公開対象が変わったときだけ一覧を更新し、同日中の再生を妨げない。
 function refreshScheduledAudioContent() {
+  refreshSeasonalDesign();
   renderReleaseNotice();
   const signature = JSON.stringify([
     data.meditations.filter(isAudioAvailable),
@@ -124,6 +125,14 @@ function refreshScheduledAudioContent() {
   renderMeditations();
   renderStories();
   renderedAudioAvailability = signature;
+}
+
+// 日本時間の2027年1月1日からデザインを切り替える。
+function refreshSeasonalDesign() {
+  const januaryDesign = isAudioAvailable({ availableFrom: '2027-01-01' });
+  document.documentElement.classList.toggle('theme-2027-01', januaryDesign);
+  document.getElementById('voices-invitation')?.setAttribute('aria-labelledby', januaryDesign
+    ? 'voices-invitation-short' : 'voices-invitation-title');
 }
 
 /* =============================================
@@ -363,13 +372,14 @@ function renderReleaseNotice() {
   setText('.release-audio-badges span:first-child strong', release.meditations + '本');
   setText('.release-audio-badges span:last-child strong', release.stories + '本');
   const isDecemberRelease = release.id === '2026-12-audio';
+  const isJanuaryRelease = release.id === '2027-01-audio';
   const isMeditationsOnly = release.meditations > 0 && release.stories === 0;
   const storyBadge = document.querySelector('.release-audio-badges span:last-child');
   if (storyBadge) storyBadge.style.display = release.stories ? '' : 'none';
   if (isDecemberRelease || isMeditationsOnly) {
     setText('.release-new-badge', '更新されました');
     const title = document.getElementById('release-notice-title');
-    if (title) title.innerHTML = isMeditationsOnly ? '新しい瞑想を<br>追加しました' : '新しい音声を<br>追加しました';
+    if (title) title.innerHTML = isMeditationsOnly && !isJanuaryRelease ? '新しい瞑想を<br>追加しました' : '新しい音声を<br>追加しました';
     setText('.release-notice-help', 'いつものリンクから、新しい音声をお楽しみいただけます。');
   }
   setText('.release-notice-description', isMeditationsOnly
@@ -387,6 +397,9 @@ function renderReleaseNotice() {
   const released = isAudioAvailable(getAudioReleaseNotice());
   const seen = hasSeenReleaseNotice();
   const notice = document.getElementById('release-notice');
+  const banner = document.getElementById('btn-open-release-banner');
+  if (banner) banner.hidden = !isJanuaryRelease;
+  if (notice) notice.classList.toggle('release-notice-january', isJanuaryRelease);
   const entry = document.getElementById('release-audio-entry');
   if (notice) notice.hidden = !released || seen;
   if (entry) entry.hidden = !released || !seen;
@@ -438,12 +451,17 @@ function renderReleaseAudioPage() {
     list.appendChild(section);
   });
   if (count === 0) {
-    list.innerHTML = '<p class="empty-msg">追加の音声は11月1日からお聴きいただけます。</p>';
+    list.innerHTML = '<p class="empty-msg">追加の音声を読み込めませんでした。通信を確認してもう一度お試しください。</p>';
   }
   return count;
 }
 
 function setReleaseAudioLoading(loading) {
+  const banner = document.getElementById('btn-open-release-banner');
+  if (banner) {
+    banner.disabled = loading;
+    banner.setAttribute('aria-busy', String(loading));
+  }
   const release = getAudioReleaseNotice();
   const labels = {
     'btn-open-release': release.id === '2026-12-audio' || (release.meditations > 0 && release.stories === 0)
@@ -722,6 +740,7 @@ function escAttr(str) {
 function setupListeners() {
   setupAppUpdateControls();
   document.getElementById('btn-open-release')?.addEventListener('click', openReleaseAudio);
+  document.getElementById('btn-open-release-banner')?.addEventListener('click', openReleaseAudio);
   document.getElementById('release-audio-entry')?.addEventListener('click', openReleaseAudio);
   document.getElementById('btn-dismiss-release')?.addEventListener('click', () => {
     markReleaseNoticeSeen();
@@ -788,7 +807,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v19';
+const APP_SHELL_VERSION = 'small-room-v20';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,
@@ -1337,5 +1356,6 @@ if (skipBreathingBtn) {
     }
   }, 1800);
 });
+
 
 
