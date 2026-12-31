@@ -2038,3 +2038,126 @@ header {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* 2027年1月のデザイン：日本時間1月1日以降にだけ表示する。 */
+.theme-2027-01 .intro-screen {
+  background-image: url(images/intro-2027-01.png);
+  background-color: #d7e8e3;
+}
+/* 細長いスマホでも画像内のロゴと文字が切れないようにする。 */
+@media (max-aspect-ratio: 9/19) {
+  .theme-2027-01 .intro-screen {
+    background-image: url(images/intro-2027-01.png), linear-gradient(#b6e1eb, #eef1d5 50%, #b3cc83);
+    background-size: contain, cover;
+  }
+}
+
+.theme-2027-01 .breathing-screen {
+  background: linear-gradient(180deg, rgba(255,247,239,.16), rgba(254,241,234,.14)),
+    url(images/breath-2027-01.png) center / cover no-repeat,
+    linear-gradient(180deg, #f0ddeb, #ffe5ce 52%, #e6d9e9);
+  color: #594335;
+}
+.theme-2027-01 .breathing-guide-wrap {
+  max-width: 460px;
+  padding: 28px 20px 24px;
+}
+.theme-2027-01 .guide-title,
+.theme-2027-01 .guide-subtitle {
+  color: #594335;
+  text-shadow: 0 1px 8px rgba(255,249,238,.8);
+}
+.theme-2027-01 .guide-title { margin-bottom: 10px; }
+.theme-2027-01 .guide-subtitle { margin-bottom: 34px; }
+.theme-2027-01 .guide-circle {
+  /* 円は画像に焼き込まず、既存の吸う・止める・吐く動きで拡縮する。 */
+  width: clamp(180px, 62vw, 280px);
+  height: clamp(180px, 62vw, 280px);
+  margin: 0 auto 34px;
+  border: 2px solid rgba(255,255,240,.98);
+  isolation: isolate;
+  background: radial-gradient(circle, rgba(255,249,237,.92), rgba(255,229,202,.62) 61%, rgba(255,249,233,.76) 99%);
+  box-shadow: 0 0 6px 2px #fff4cc, 0 0 22px 7px rgba(255,239,193,.7), inset 0 0 18px rgba(255,250,210,.92);
+}
+.theme-2027-01 .guide-circle::before,
+.theme-2027-01 .guide-circle::after {
+  z-index: -1;
+  border: 1px solid rgba(255,248,223,.69);
+  background: transparent;
+  filter: none;
+  pointer-events: none;
+}
+.theme-2027-01 .guide-circle::before { inset: -12px; opacity: .7; }
+.theme-2027-01 .guide-circle::after { inset: -23px; opacity: .45; }
+.theme-2027-01 .guide-circle.inhale {
+  box-shadow: 0 0 10px 3px #fff7d7, 0 0 30px 9px rgba(255,231,178,.8), inset 0 0 20px rgba(255,252,216,.94);
+}
+.theme-2027-01 .guide-circle.exhale {
+  box-shadow: 0 0 5px 2px #fff4d7, 0 0 16px 4px rgba(255,235,191,.58), inset 0 0 15px rgba(255,252,220,.82);
+}
+.theme-2027-01 .guide-phase,
+.theme-2027-01 .guide-count { color: #594335; }
+.theme-2027-01 .guide-skip-btn {
+  color: #594335;
+  background: rgba(255,249,238,.92);
+  border-color: #a18367;
+  box-shadow: 0 4px 18px rgba(119,93,72,.16);
+}
+@media (max-height: 620px) {
+  .theme-2027-01 .breathing-guide-wrap { padding: 16px 20px; }
+  .theme-2027-01 .guide-subtitle { margin-bottom: 24px; }
+  .theme-2027-01 .guide-circle { width: clamp(120px, 34vh, 200px); height: clamp(120px, 34vh, 200px); margin-bottom: 25px; }
+  .theme-2027-01 .guide-count { font-size: 50px; }
+}
+
+.voices-invitation-short { display: none; }
+.theme-2027-01 #voices-invitation { padding: 16px; margin-bottom: 18px; }
+.theme-2027-01 #voices-invitation > p,
+.theme-2027-01 #voices-invitation-title { display: none; }
+.theme-2027-01 #voices-invitation-short { display: block; margin-bottom: 10px; font-size: 16px; line-height: 1.6; }
+.theme-2027-01 #voices-invitation .home-menu-desc { display: none; }
+
+.release-image-button[hidden] { display: none !important; }
+.release-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 14px;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #deebe4;
+  cursor: pointer;
+}
+.release-image-button img { display: block; width: 100%; height: auto; }
+.release-image-button:focus-visible { outline: 3px solid #355e53; outline-offset: 4px; }
+.release-image-button:disabled { opacity: .65; cursor: wait; }
+.release-notice-january {
+  padding: 14px 14px 10px;
+  border-color: #a4bca6;
+  color: #3d5549;
+  background: linear-gradient(155deg, #f4f8ee, #e9f1e6 60%, #fff7e5);
+  box-shadow: 0 9px 25px rgba(57,91,76,.13);
+}
+.release-notice-january .release-sparkles,
+.release-notice-january .release-new-badge,
+.release-notice-january .release-notice-date { display: none; }
+/* 画像内のタイトルと重複しないようにしつつ、見出しの読み上げは維持。 */
+.release-notice-january #release-notice-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.release-notice-january .release-audio-badges { margin-bottom: 8px; }
+.release-notice-january .release-audio-badges > span { color: #3f6454; border-color: #b8cbb6; background: #f6fbf5; }
+.release-notice-january .release-notice-description { margin-bottom: 14px; }
+.release-notice-january .release-primary { background: linear-gradient(110deg, #4f7565, #496552); box-shadow: 0 5px 14px rgba(57,91,76,.2); }
+.release-notice-january .release-primary:hover { background: #365746; }
+.release-notice-january .release-notice-help,
+.release-notice-january .release-dismiss { color: #49604f; }
+
