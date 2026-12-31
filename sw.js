@@ -1,11 +1,11 @@
-const CACHE = 'small-room-v20';
+const CACHE = 'small-room-v21';
 
 const PRECACHE = [
   './', './index.html', './styles.css', './app.js', './manifest.json',
   './data/messages.json', './data/meditations.json', './data/stories.json',
   './data/scheduled-audio.json', './data/journal-prompts.json', './data/voices.json',
   './images/intro.png', './images/intro-2027-01.png',
-  './images/breath-2027-01.png', './images/notice-2027-01.png',
+  './images/breath-2027-01.png', './images/notice-2027-01.png', './images/icons-2027-01.png',
 ];
 
 self.addEventListener('install', event => {

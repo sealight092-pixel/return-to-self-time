@@ -2161,3 +2161,51 @@ header {
 .release-notice-january .release-notice-help,
 .release-notice-january .release-dismiss { color: #49604f; }
 
+
+/* 2027年1月：ナビとホームのアイコンを統一。旧テーマは変更しない。 */
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page="home"] { --icon-x:0%; }
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page="meditation"] { --icon-x:25%; }
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page="stories"] { --icon-x:50%; }
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page="journal"] { --icon-x:75%; }
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page="voices"] { --icon-x:100%; }
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page] > :is(.nav-icon,.home-menu-icon) {
+  font-size:0;
+  color:transparent;
+  position:relative;
+}
+.theme-2027-01 :is(.nav-btn,.home-menu-card)[data-page] > :is(.nav-icon,.home-menu-icon)::before {
+  content:"";
+  display:block;
+  flex:none;
+  width:var(--icon-size,40px);
+  height:var(--icon-size,40px);
+  border-radius:8px;
+  background-image:url(images/icons-2027-01.png);
+  background-size:500% 100%;
+  background-position:var(--icon-x,0%) 0%;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+.theme-2027-01 .bottom-nav { background:rgba(254,248,239,.96); }
+.theme-2027-01 .nav-btn { opacity:.92; }
+.theme-2027-01 .nav-btn.active { opacity:1; }
+.theme-2027-01 .nav-btn .nav-icon {
+  width:46px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+}
+.theme-2027-01 .nav-btn.active .nav-icon {
+  background:#f7eddf;
+  box-shadow:0 0 0 1px rgba(156,123,82,.22);
+}
+.theme-2027-01 .home-menu-card[data-page] > .home-menu-icon {
+  --icon-size:52px;
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:#fef8ef;
+  box-shadow:none;
+}
