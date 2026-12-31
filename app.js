@@ -8,6 +8,7 @@ const CONFIG = {
 const AUDIO_RELEASE_NOTICES = [
   { id: '2026-11-audio', availableFrom: '2026-11-01', meditations: 3, stories: 3 },
   { id: '2026-12-audio', availableFrom: '2026-12-01', meditations: 2, stories: 2 },
+  { id: '2027-01-audio', availableFrom: '2027-01-01', meditations: 2, stories: 0 },
 ];
 
 function getAudioReleaseNotice() {
@@ -362,17 +363,26 @@ function renderReleaseNotice() {
   setText('.release-audio-badges span:first-child strong', release.meditations + '本');
   setText('.release-audio-badges span:last-child strong', release.stories + '本');
   const isDecemberRelease = release.id === '2026-12-audio';
-  if (isDecemberRelease) {
+  const isMeditationsOnly = release.meditations > 0 && release.stories === 0;
+  const storyBadge = document.querySelector('.release-audio-badges span:last-child');
+  if (storyBadge) storyBadge.style.display = release.stories ? '' : 'none';
+  if (isDecemberRelease || isMeditationsOnly) {
     setText('.release-new-badge', '更新されました');
     const title = document.getElementById('release-notice-title');
-    if (title) title.innerHTML = '新しい音声を<br>追加しました';
+    if (title) title.innerHTML = isMeditationsOnly ? '新しい瞑想を<br>追加しました' : '新しい音声を<br>追加しました';
     setText('.release-notice-help', 'いつものリンクから、新しい音声をお楽しみいただけます。');
   }
-  setText('.release-notice-description', isDecemberRelease
-    ? '瞑想2本とショートストーリー2本が新しく加わりました。お好きな音声から、ゆっくりお聴きください。'
-    : '心にそっと寄り添う、新しい' + (release.meditations + release.stories) + '本。お好きなものからお聴きください。');
-  if (!releaseAudioLoading && isDecemberRelease) setText('#btn-open-release', '追加された4本を聴く');
-  setText('#page-updates .section-intro', '新しい瞑想' + release.meditations + '本とショートストーリー' + release.stories + '本をお届けします。お好きな音声からお聴きください。');
+  setText('.release-notice-description', isMeditationsOnly
+    ? '瞑想' + release.meditations + '本が新しく加わりました。お好きな瞑想から、ゆっくりお聴きください。'
+    : isDecemberRelease
+      ? '瞑想2本とショートストーリー2本が新しく加わりました。お好きな音声から、ゆっくりお聴きください。'
+      : '心にそっと寄り添う、新しい' + (release.meditations + release.stories) + '本。お好きなものからお聴きください。');
+  if (!releaseAudioLoading && (isDecemberRelease || isMeditationsOnly)) {
+    setText('#btn-open-release', '追加された' + (release.meditations + release.stories) + '本を聴く');
+  }
+  setText('#page-updates .section-intro', isMeditationsOnly
+    ? '新しい瞑想' + release.meditations + '本をお届けします。お好きな瞑想からお聴きください。'
+    : '新しい瞑想' + release.meditations + '本とショートストーリー' + release.stories + '本をお届けします。お好きな音声からお聴きください。');
   if (!releaseAudioLoading) setText('#release-audio-entry', month + '月に追加された音声を見る');
   const released = isAudioAvailable(getAudioReleaseNotice());
   const seen = hasSeenReleaseNotice();
@@ -434,8 +444,11 @@ function renderReleaseAudioPage() {
 }
 
 function setReleaseAudioLoading(loading) {
+  const release = getAudioReleaseNotice();
   const labels = {
-    'btn-open-release': getAudioReleaseNotice().id === '2026-12-audio' ? '追加された4本を聴く' : '新しい音声を見る',
+    'btn-open-release': release.id === '2026-12-audio' || (release.meditations > 0 && release.stories === 0)
+      ? '追加された' + (release.meditations + release.stories) + '本を聴く'
+      : '新しい音声を見る',
     'release-audio-entry': Number(getAudioReleaseNotice().availableFrom.split('-')[1]) + '月に追加された音声を見る',
   };
   Object.entries(labels).forEach(([id, label]) => {
@@ -775,7 +788,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v18';
+const APP_SHELL_VERSION = 'small-room-v19';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,
