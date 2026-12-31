@@ -2,6 +2,24 @@
   "meditations": [
     {
       "category": "気分で選ぶ",
+      "title": "一年をねぎらい、新しい年の自分へ",
+      "description": "過ぎた一年の自分をねぎらい、内なる光を感じながら、新しい年の自分へとつながる瞑想。",
+      "audioUrl": "https://drive.google.com/file/d/14FLMvdDzYRBtxPLd1bTqGDd1-svVty0k/preview",
+      "duration": "26分51秒",
+      "availableFrom": "2027-01-01",
+      "displayOrder": -2
+    },
+    {
+      "category": "気分で選ぶ",
+      "title": "心と体の声を聴く瞑想",
+      "description": "呼吸や心と体の感覚に耳を澄ませ、今の自分の内側の声に優しく気づく瞑想。",
+      "audioUrl": "https://drive.google.com/file/d/1L5GKoPr3PtlLbMbY3iCBKkajP4HUUypO/preview",
+      "duration": "13分",
+      "availableFrom": "2027-01-01",
+      "displayOrder": -1
+    },
+    {
+      "category": "気分で選ぶ",
       "title": "寂しいとき、つながりを思い出す",
       "description": "寂しさをそっと受け止めて、自分に深くつながる瞑想。",
       "audioUrl": "https://drive.google.com/file/d/15hVezoB36ozdG7saYaYDJ99Yic7ViNol/preview",
