@@ -8,7 +8,7 @@ const CONFIG = {
 const AUDIO_RELEASE_NOTICES = [
   { id: '2026-11-audio', availableFrom: '2026-11-01', meditations: 3, stories: 3 },
   { id: '2026-12-audio', availableFrom: '2026-12-01', meditations: 2, stories: 2 },
-  { id: '2027-01-audio', availableFrom: '2027-01-01', meditations: 2, stories: 0 },
+  { id: '2027-01-audio', availableFrom: '2027-01-01', meditations: 2, stories: 2 },
 ];
 
 function getAudioReleaseNotice() {
@@ -807,7 +807,7 @@ function setupListeners() {
 /* =============================================
    最新の内容を確認・画面を安全に更新
    ============================================= */
-const APP_SHELL_VERSION = 'small-room-v21';
+const APP_SHELL_VERSION = 'small-room-v22';
 const appUpdateState = {
   registrationPromise: null,
   checking: null,
