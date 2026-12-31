@@ -63,6 +63,22 @@
   ],
   "stories": [
     {
+      "title": "自分のカウンセリング体験",
+      "description": "私自身のカウンセリング体験を通して学んだ、自分の内なる力を信じることの大切さについてのお話。",
+      "audioUrl": "https://drive.google.com/file/d/11vTOfw9qA16aaYrpTjRVQ_wRmO_oymiR/preview",
+      "duration": "4分46秒",
+      "availableFrom": "2027-01-01",
+      "displayOrder": -2
+    },
+    {
+      "title": "９．１１NYテロ事件後のこころのケア活動",
+      "description": "ニューヨークでのこころのケア活動を通して学んだ、心と身体に寄り添うことの大切さについてのお話。",
+      "audioUrl": "https://drive.google.com/file/d/1G_So5MiXPg18YT1Bs-68otZyEGi1_Ez4/preview",
+      "duration": "2分14秒",
+      "availableFrom": "2027-01-01",
+      "displayOrder": -1
+    },
+    {
       "title": "ティク・ノットハンのお話",
       "description": "私が感じたティク・ノットハンについてのお話。",
       "audioUrl": "https://drive.google.com/file/d/1va3Us2Gvu8zgxzKOqXa7Can8Vj9a8lX8/preview",
