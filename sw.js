@@ -1,4 +1,4 @@
-const CACHE = 'small-room-v18';
+const CACHE = 'small-room-v19';
 
 const PRECACHE = [
   './', './index.html', './styles.css', './app.js', './manifest.json',
